@@ -1,0 +1,8 @@
+{
+  "environment": "production",
+  "approvals": 2,
+  "rollback_ref": "v1.8.3",
+  "error_budget_consumed": 0.18,
+  "has_migration": true,
+  "migration_strategy": "expand-contract"
+}
