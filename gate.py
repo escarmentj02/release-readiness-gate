@@ -6,6 +6,9 @@ import sys
 def evaluate(release):
     errors = []
     environment = release.get("environment")
+    if environment not in {"development", "staging", "production"}:
+        errors.append("environment must be development, staging, or production")
+        return errors
     required_approvals = 2 if environment == "production" else 1
     if release.get("approvals", 0) < required_approvals:
         errors.append(f"requires {required_approvals} approval(s) for {environment}")

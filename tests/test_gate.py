@@ -8,3 +8,9 @@ class GateTests(unittest.TestCase):
 
     def test_requires_rollback_for_production(self):
         self.assertIn("production releases require rollback_ref", evaluate({"environment":"production", "approvals":2}))
+
+    def test_rejects_unknown_environment(self):
+        self.assertIn(
+            "environment must be development, staging, or production",
+            evaluate({"environment": "preview", "approvals": 2}),
+        )
