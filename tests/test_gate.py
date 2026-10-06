@@ -14,3 +14,9 @@ class GateTests(unittest.TestCase):
             "environment must be development, staging, or production",
             evaluate({"environment": "preview", "approvals": 2}),
         )
+
+    def test_rejects_non_integer_approvals(self):
+        self.assertIn(
+            "approvals must be an integer",
+            evaluate({"environment": "staging", "approvals": "one"}),
+        )
