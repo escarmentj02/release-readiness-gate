@@ -12,12 +12,16 @@ def evaluate(release):
     if not isinstance(release.get("approvals", 0), int):
         errors.append("approvals must be an integer")
         return errors
+    error_budget = release.get("error_budget_consumed", 0)
+    if not isinstance(error_budget, (int, float)) or not 0 <= error_budget <= 1:
+        errors.append("error budget consumption must be between 0 and 1")
+        return errors
     required_approvals = 2 if environment == "production" else 1
     if release.get("approvals", 0) < required_approvals:
         errors.append(f"requires {required_approvals} approval(s) for {environment}")
     if environment == "production" and not release.get("rollback_ref"):
         errors.append("production releases require rollback_ref")
-    if release.get("error_budget_consumed", 0) > 0.5:
+    if error_budget > 0.5:
         errors.append("error budget consumption exceeds 50%")
     if release.get("has_migration") and release.get("migration_strategy") not in {"expand-contract", "backward-compatible"}:
         errors.append("migration needs an approved compatibility strategy")
