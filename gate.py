@@ -9,7 +9,7 @@ def evaluate(release):
     if environment not in {"development", "staging", "production"}:
         errors.append("environment must be development, staging, or production")
         return errors
-    if not isinstance(release.get("approvals", 0), int):
+    if not isinstance(release.get("approvals", 0), int) or isinstance(release.get("approvals", 0), bool):
         errors.append("approvals must be an integer")
         return errors
     error_budget = release.get("error_budget_consumed", 0)

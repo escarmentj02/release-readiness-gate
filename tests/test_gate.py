@@ -21,6 +21,12 @@ class GateTests(unittest.TestCase):
             evaluate({"environment": "staging", "approvals": "one"}),
         )
 
+    def test_rejects_boolean_approvals(self):
+        self.assertIn(
+            "approvals must be an integer",
+            evaluate({"environment": "staging", "approvals": True}),
+        )
+
     def test_rejects_invalid_error_budget_value(self):
         self.assertIn(
             "error budget consumption must be between 0 and 1",
