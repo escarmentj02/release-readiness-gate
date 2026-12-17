@@ -19,7 +19,8 @@ def evaluate(release):
     required_approvals = 2 if environment == "production" else 1
     if release.get("approvals", 0) < required_approvals:
         errors.append(f"requires {required_approvals} approval(s) for {environment}")
-    if environment == "production" and not release.get("rollback_ref"):
+    rollback_ref = release.get("rollback_ref")
+    if environment == "production" and (not isinstance(rollback_ref, str) or not rollback_ref.strip()):
         errors.append("production releases require rollback_ref")
     if error_budget > 0.5:
         errors.append("error budget consumption exceeds 50%")
