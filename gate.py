@@ -4,6 +4,8 @@ import sys
 
 
 def evaluate(release):
+    if not isinstance(release, dict):
+        return ["release metadata must be a JSON object"]
     errors = []
     environment = release.get("environment")
     if environment not in {"development", "staging", "production"}:
